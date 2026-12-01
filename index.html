@@ -86,7 +86,9 @@
       .hero h1{letter-spacing:-2px}
       .stats small{font-size:11px}
     }
-  </style>
+  
+.solar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}.solar-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.solar-item strong{display:block;color:var(--accent-2);font-size:28px}.solar-item small{color:var(--muted)}.band-table{width:100%;border-collapse:collapse;margin:18px 0;background:var(--panel)}.band-table th,.band-table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.band-table th{color:var(--accent)}.good{color:#86efac}.fair{color:#facc15}.poor{color:#fca5a5}.solar-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.solar-clock{color:var(--accent-2);font-variant-numeric:tabular-nums;font-weight:800}.solar-source{font-size:13px;color:var(--muted)}
+</style>
 </head>
 <body>
   <header>
@@ -94,7 +96,7 @@
       <a class="logo" href="#home">IZ5<span>RKL</span></a>
       <div class="navlinks">
         <a href="#home">Home</a>
-        <a href="#radio">Radio</a>
+        <a href="#radio">Radio</a><a href="#propagazione">Propagazione</a>
         <a href="#progetti">Progetti</a>
         <a href="#strumenti">Strumenti</a>
         <a href="#chi-sono">Chi sono</a>
@@ -133,7 +135,7 @@
         <div><strong>73!</strong><small>Un saluto via radio</small></div>
       </div>
 
-      <section id="radio">
+      <section id="propagazione"><div class="solar-head"><h2>Propagazione radio HF</h2><span class="solar-clock" id="utc">--:--:-- UTC</span></div><p class="intro">Attività solare e condizioni geomagnetiche · dati aggiornati automaticamente ogni 5 minuti.</p><div class="solar-grid"><div class="solar-item"><small>Flusso solare SFI</small><strong id="solar-solar_flux">—</strong><small>sfu</small></div><div class="solar-item"><small>Indice Kp</small><strong id="solar-kp">—</strong><small>planetario</small></div><div class="solar-item"><small>Indice A</small><strong id="solar-a_index">—</strong><small>ultime 24 ore</small></div><div class="solar-item"><small>Macchie solari</small><strong id="solar-sunspots">—</strong><small>numero giornaliero</small></div><div class="solar-item"><small>Raggi X</small><strong id="solar-xray_class">—</strong><small>classe GOES</small></div><div class="solar-item"><small>Vento solare</small><strong id="solar-solar_wind_speed">—</strong><small>km/s</small></div></div><h3>Condizioni indicative delle bande HF</h3><table class="band-table"><thead><tr><th>Bande</th><th>Giorno</th><th>Notte</th></tr></thead><tbody id="solar-bands"><tr><td colspan="3">Caricamento dati…</td></tr></tbody></table><p id="solar-status" class="solar-source" role="status">Connessione alla fonte dati…</p><p class="solar-source">Fonte: <a href="https://www.mapforham.com/hf-propagation/">MapForHam</a> · NOAA SWPC. Le condizioni HF sono stime generali, non previsioni per uno specifico collegamento.</p></section><section id="radio">
         <h2>Il mondo della radio</h2>
         <p class="intro">Sperimentazione, attività sul campo e strumenti per comunicare.</p>
         <div class="grid">
@@ -227,5 +229,7 @@
   <footer>
     <div class="wrap"><span class="highlight">IZ5RKL</span> · Radio & Tecnologia · 73 de <span class="highlight">IZ5RKL</span></div>
   </footer>
-</body>
+<script>
+(()=>{const $=id=>document.getElementById(id); const clock=()=>{$('utc').textContent=new Date().toISOString().slice(11,19)+' UTC'};clock();setInterval(clock,1000);const fields=['solar_flux','kp','a_index','sunspots','xray_class','solar_wind_speed'];const labels={Good:'Buona',Fair:'Discreta',Poor:'Scarsa'};let last=null;function cell(row,value){const td=document.createElement('td');td.textContent=labels[value]||value||'—';if(Object.hasOwn(labels,value))td.className=value.toLowerCase();row.append(td)}async function refresh(){try{const r=await fetch('https://www.mapforham.com/hf-propagation/data/solar.json',{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!d||!d.updated)throw Error('Dati non validi');for(const f of fields)$( 'solar-'+f).textContent=d[f]??'—';const tbody=$('solar-bands');tbody.replaceChildren();for(const b of (Array.isArray(d.bands)?d.bands:[])){const tr=document.createElement('tr');cell(tr,b.name);cell(tr,b.day);cell(tr,b.night);tbody.append(tr)}if(!tbody.children.length){const tr=document.createElement('tr');cell(tr,'Stime non disponibili');tr.firstChild.colSpan=3;tbody.append(tr)}last=new Date(d.updated);$('solar-status').textContent='Dati della fonte: '+(Number.isNaN(last.getTime())?d.updated:last.toISOString().replace('T',' ').slice(0,16)+' UTC')+(Date.now()-last.getTime()>3600000?' · dati non recenti':'');}catch(e){$('solar-status').textContent=last?'Aggiornamento non riuscito: visualizzati gli ultimi dati ricevuti ('+last.toISOString().slice(0,16)+' UTC).':'Dati temporaneamente non disponibili. Riprovo automaticamente.';if(!last)$('solar-bands').innerHTML='<tr><td colspan="3">Dati non disponibili</td></tr>'}}refresh();setInterval(refresh,300000)})();
+</script></body>
 </html>
