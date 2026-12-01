@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://camperistatech.github.io/iz5rkl/sitemap.xml
