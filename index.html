@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="IZ5RKL, radioamatore in Toscana. Radio, reti mesh, meteorologia e tecnologia.">
+  <title>IZ5RKL | Radio & Tecnologia</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#08111e;
+      --bg-2:#0c1727;
+      --panel:#111f30;
+      --panel-2:#15263a;
+      --line:#25394d;
+      --accent:#56d9ff;
+      --accent-2:#dfff26;
+      --accent-2-soft:rgba(223,255,38,.16);
+      --text:#edf5ff;
+      --muted:#a6b6c8;
+      --shadow:0 10px 28px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg-2));color:var(--text);font:16px/1.65 system-ui,sans-serif}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{border-bottom:1px solid var(--line);background:rgba(8,17,30,.93);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+    .wrap{max-width:1120px;margin:auto;padding:0 24px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;flex-wrap:wrap}
+    .logo{font-size:25px;font-weight:900;letter-spacing:2px;color:var(--accent-2);text-shadow:0 0 18px rgba(223,255,38,.18)}
+    .logo span{color:var(--accent-2)}
+    .navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
+    .navlinks a{color:#c4d2e0;padding:6px 0;position:relative;transition:.2s ease}
+    .navlinks a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent-2);box-shadow:0 0 10px rgba(223,255,38,.8);transition:.2s ease}
+    .navlinks a:hover{color:#fff;text-decoration:none}
+    .navlinks a:hover::after{width:100%}
+    .hero{position:relative;overflow:hidden;padding:88px 0 76px;background:
+      radial-gradient(circle at 84% 22%, rgba(223,255,38,.10), transparent 22%),
+      radial-gradient(ellipse at 85% 50%, rgba(86,217,255,.18) 0, transparent 58%),
+      linear-gradient(145deg,#091423,#0c1a2c);
+      border-bottom:1px solid var(--line)}
+    .hero::before{content:"";position:absolute;inset:auto auto -60px -60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(223,255,38,.18), transparent 65%);filter:blur(8px)}
+    .hero .wrap{position:relative;z-index:1}
+    .eyebrow{font-size:12px;letter-spacing:3px;color:var(--accent-2);font-weight:800}
+    .hero h1{font-size:clamp(64px,12vw,126px);line-height:1;margin:18px 0 10px;letter-spacing:-5px}
+    .hero h1 .radio{color:var(--accent-2);text-shadow:0 0 22px rgba(223,255,38,.22)}
+    .hero h1 .call{color:var(--accent-2);text-shadow:0 0 22px rgba(223,255,38,.22)}
+    .hero h2{font-size:clamp(23px,4vw,36px);margin:0 0 15px;font-weight:600}
+    .hero p{color:var(--muted);max-width:600px;font-size:18px}
+    .btn{display:inline-block;padding:12px 20px;border:1px solid var(--accent);border-radius:10px;font-weight:700;margin:10px 10px 0 0;transition:.2s ease;box-shadow:var(--shadow)}
+    .btn:hover{text-decoration:none;transform:translateY(-1px)}
+    .primary{background:var(--accent-2);border-color:var(--accent-2);color:#08111e;box-shadow:0 0 0 1px rgba(223,255,38,.12),0 10px 24px rgba(223,255,38,.14)}
+    .secondary{border-color:rgba(223,255,38,.55);color:#f6ffd1;background:rgba(223,255,38,.06)}
+    .rings{position:absolute;width:480px;height:480px;right:-20px;top:-10px;opacity:.62}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:30px;box-shadow:var(--shadow)}
+    .stats div{padding:20px;background:linear-gradient(180deg,var(--panel),var(--panel-2))}
+    .stats strong{display:block;color:var(--accent-2);font-size:24px}
+    .stats small{color:var(--muted)}
+    section{padding:45px 0}
+    section h2{font-size:30px;margin:0 0 10px}
+    section .intro{color:var(--muted);margin:0 0 24px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:.2s ease}
+    .card::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));opacity:.85}
+    .card:hover{border-color:#5f7d3c;transform:translateY(-2px)}
+    .card .icon{font-size:28px;filter:drop-shadow(0 0 8px rgba(223,255,38,.16))}
+    .card h3{margin:12px 0 5px;font-size:20px}
+    .card p{color:var(--muted);font-size:15px;flex:1;margin:0 0 20px}
+    .card a{font-weight:650;font-size:14px;margin-right:14px}
+    .note{font-size:12px;color:var(--muted)}
+    .about{border-top:1px solid var(--line)}
+    .highlight{color:var(--accent-2)}
+    footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
+    @media(max-width:750px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .hero{padding:55px 0}
+      .navlinks{gap:12px;padding-bottom:12px}
+      .rings{right:-220px}
+      .stats div{padding:12px}
+      .stats strong{font-size:19px}
+    }
+    @media(max-width:480px){
+      .grid{grid-template-columns:1fr}
+      .wrap{padding:0 18px}
+      .hero h1{letter-spacing:-2px}
+      .stats small{font-size:11px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="logo" href="#home">IZ5<span>RKL</span></a>
+      <div class="navlinks">
+        <a href="#home">Home</a>
+        <a href="#radio">Radio</a>
+        <a href="#progetti">Progetti</a>
+        <a href="#strumenti">Strumenti</a>
+        <a href="#chi-sono">Chi sono</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="hero">
+      <svg class="rings" viewBox="0 0 480 480" aria-hidden="true">
+        <g fill="none" stroke="#56d9ff" stroke-width="1">
+          <circle cx="240" cy="240" r="60"/>
+          <circle cx="240" cy="240" r="110"/>
+          <circle cx="240" cy="240" r="165"/>
+          <circle cx="240" cy="240" r="220"/>
+          <path d="M20 240H460M240 20V460M84 84L396 396M84 396L396 84"/>
+        </g>
+        <path d="M240 240L395 84A220 220 0 0 1 459 240Z" fill="#dfff26" opacity=".15"/>
+        <circle cx="240" cy="240" r="5" fill="#dfff26"/>
+      </svg>
+
+      <div class="wrap">
+        <div class="eyebrow">RADIOAMATORE · TOSCANA · ITALIA</div>
+        <h1><span class="radio">IZ5</span><span class="call">RKL</span></h1>
+        <h2>Radio, tecnologia e connessioni.</h2>
+        <p>Uno spazio dedicato alle radiocomunicazioni, alla sperimentazione, alle reti off-grid e alla passione per la tecnologia.</p>
+        <a class="btn primary" href="#radio">Esplora il sito</a>
+        <a class="btn secondary" href="https://www.youtube.com/@CamperistaTech">Camperista Tech ↗</a>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stats">
+        <div><strong>2009</strong><small>Radioamatore dal</small></div>
+        <div><strong>JN53HR</strong><small>Locator</small></div>
+        <div><strong>73!</strong><small>Un saluto via radio</small></div>
+      </div>
+
+      <section id="radio">
+        <h2>Il mondo della radio</h2>
+        <p class="intro">Sperimentazione, attività sul campo e strumenti per comunicare.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="icon">📡</span>
+            <h3>Radioamatori</h3>
+            <p>HF, VHF, UHF e attività QRP. La passione per i collegamenti radio.</p>
+            <a href="https://iz5rkl.jimdofree.com/">Archivio storico ↗</a>
+          </article>
+
+          <article class="card">
+            <span class="icon">📻</span>
+            <h3>PMR446 & CB</h3>
+            <p>Comunicazioni a corto e lungo raggio, attività e comunità di appassionati.</p>
+            <a href="https://www.progettopmr.org/">Progetto PMR ↗</a>
+          </article>
+
+          <article class="card">
+            <span class="icon">🌐</span>
+            <h3>Meshtastic & MeshCore</h3>
+            <p>Reti LoRa e comunicazioni off-grid, sperimentazione e connettività resiliente.</p>
+            <a href="https://meshtastic.org/">Meshtastic ↗</a>
+            <a href="https://meshcore.co.uk/">MeshCore ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="progetti">
+        <h2>I miei progetti</h2>
+        <p class="intro">Tecnologia, divulgazione e comunità.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="icon">▶</span>
+            <h3>Camperista Tech</h3>
+            <p>Recensioni, tutorial e prove sul campo di radio e tecnologia.</p>
+            <a href="https://www.youtube.com/@CamperistaTech">Canale YouTube ↗</a>
+          </article>
+
+          <article class="card">
+            <span class="icon">🌦️</span>
+            <h3>MeteoBientina</h3>
+            <p>Monitoraggio meteorologico locale e bollettini per Bientina e dintorni.</p>
+            <a href="https://t.me/meteobientina">Canale Telegram ↗</a>
+          </article>
+
+          <article class="card">
+            <span class="icon">🤝</span>
+            <h3>Radio Europa</h3>
+            <p>Associazione culturale dedicata alla radio e alle nuove tecnologie di comunicazione.</p>
+            <a href="https://radio.eu.com/">Sito ufficiale ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="strumenti">
+        <h2>Strumenti radio</h2>
+        <p class="intro">Risorse esterne per consultare le condizioni radio e l'attività in banda.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="icon">☀️</span>
+            <h3>Propagazione</h3>
+            <p>Attività solare e condizioni dello spazio per la propagazione HF.</p>
+            <a href="https://www.swpc.noaa.gov/">NOAA Space Weather ↗</a>
+          </article>
+
+          <article class="card">
+            <span class="icon">📒</span>
+            <h3>Logbook</h3>
+            <p>Consultazione dei log e delle statistiche dei collegamenti radioamatoriali.</p>
+            <a href="https://clublog.org/">Club Log ↗</a>
+          </article>
+
+          <article class="card">
+            <span class="icon">🗺️</span>
+            <h3>Mappe APRS</h3>
+            <p>Visualizzazione delle stazioni e dei dati condivisi sulla rete APRS.</p>
+            <a href="https://aprs.fi/">Aprs.fi ↗</a>
+          </article>
+        </div>
+        <p class="note">Prima versione: i servizi sono collegamenti esterni, non dashboard integrate.</p>
+      </section>
+
+      <section id="chi-sono" class="about">
+        <h2>Chi sono</h2>
+        <p>Mi chiamo Matteo, sono radioamatore dal 2009 con nominativo <span class="highlight">IZ5RKL</span>. Vivo in Toscana e condivido la mia passione per la radio, la tecnologia e la sperimentazione attraverso il canale Camperista Tech e i progetti a cui partecipo.</p>
+        <a class="btn secondary" href="https://iz5rkl.jimdofree.com/">Visita il sito storico</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap"><span class="highlight">IZ5RKL</span> · Radio & Tecnologia · 73 de <span class="highlight">IZ5RKL</span></div>
+  </footer>
+</body>
+</html>
